@@ -1,0 +1,369 @@
+
+/* =========================================
+   FOOTER MAIN
+========================================= */
+
+.footer {
+  width: 100%;
+  background: #242621;
+  padding: 65px 60px 28px;
+  border-top: 1px solid rgba(216, 185, 121, 0.16);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   TOP COLUMNS
+========================================= */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 45px;
+  padding-bottom: 48px;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.footer-brand-name {
+  display: block;
+  margin-bottom: 16px;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  color: #f5f0e7;
+  text-decoration: none;
+}
+
+.footer-brand-tagline {
+  max-width: 290px;
+  margin: 0 0 25px;
+
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(245, 240, 231, 0.65);
+}
+
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social-link {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(216, 185, 121, 0.4);
+  color: #d8b979;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.footer-social-link:hover {
+  background: #d8b979;
+  border-color: #d8b979;
+  color: #242621;
+}
+
+.footer-social-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+
+/* =========================================
+   COLUMN HEADINGS
+========================================= */
+
+.footer-col-title {
+  display: block;
+  margin-bottom: 20px;
+
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+
+  color: #d8b979;
+}
+
+
+/* =========================================
+   COLUMN LINKS
+========================================= */
+
+.footer-col-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col-links li a {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.6;
+
+  color: rgba(245, 240, 231, 0.68);
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.footer-col-links li a:hover {
+  color: #e7ce96;
+}
+
+
+/* =========================================
+   LARGE WORDMARK
+========================================= */
+
+.footer-wordmark-wrap {
+  width: 100%;
+  border-top: 1px solid rgba(216, 185, 121, 0.18);
+  border-bottom: 1px solid rgba(216, 185, 121, 0.18);
+
+  padding: 25px 0 32px;
+  margin-bottom: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.footer-wordmark {
+  display: block;
+  width: 100%;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(65px, 13.5vw, 190px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+
+  color: #f5f0e7;
+  text-decoration: none;
+
+  transition: color 0.4s ease;
+}
+
+.footer-wordmark:hover {
+  color: #d8b979;
+}
+
+
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 22px;
+}
+
+.footer-copy {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(245, 240, 231, 0.58);
+}
+
+.footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.footer-legal a {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+
+  color: rgba(245, 240, 231, 0.58);
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+  color: #e7ce96;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 55px 35px 25px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+    row-gap: 40px;
+  }
+
+  .footer-wordmark {
+    font-size: clamp(65px, 13vw, 130px);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 48px 22px 25px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 35px;
+    padding-bottom: 38px;
+  }
+
+  .footer-top > div:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-top > div:nth-child(4) {
+    grid-column: 1 / -1;
+    padding-top: 25px;
+    border-top: 1px solid rgba(216, 185, 121, 0.16);
+  }
+
+  .footer-brand-name {
+    font-size: 23px;
+  }
+
+  .footer-brand-tagline {
+    max-width: 320px;
+    margin-bottom: 20px;
+  }
+
+  .footer-col-title {
+    margin-bottom: 15px;
+    font-size: 9px;
+  }
+
+  .footer-col-links {
+    gap: 11px;
+  }
+
+  .footer-col-links li a {
+    font-size: 12px;
+  }
+
+  .footer-wordmark-wrap {
+    padding: 22px 0 25px;
+  }
+
+  .footer-wordmark {
+    font-size: 12.5vw;
+    letter-spacing: -0.04em;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 20px;
+  }
+
+  .footer-legal {
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .footer-copy,
+  .footer-legal a {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .footer {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .footer-wordmark {
+    font-size: 12vw;
+  }
+
+  .footer-legal {
+    gap: 12px;
+  }
+
+  .footer-legal a {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
