@@ -1,49 +1,46 @@
+
 import React, { useState } from "react";
 import "./FAQ.css";
 
+const faqData = [
+  {
+    question: "Where is King 11 Resort located?",
+    answer:
+      "King 11 Resort offers a peaceful and welcoming setting for guests looking to relax and enjoy a comfortable stay. Contact our team for the exact location and directions.",
+  },
+  {
+    question: "What types of rooms are available?",
+    answer:
+      "King 11 Resort offers thoughtfully designed accommodation, including spacious suites and comfortable villas. Room options and availability can be confirmed with our reservations team.",
+  },
+  {
+    question: "How can I book a room?",
+    answer:
+      "You can contact our team directly to enquire about room availability, pricing and reservations. Our team will help you choose a suitable accommodation option.",
+  },
+  {
+    question: "Is King 11 Resort suitable for families and groups?",
+    answer:
+      "Yes. King 11 Resort provides a welcoming environment for families, friends and groups, with comfortable accommodation and spaces to relax and spend quality time together.",
+  },
+  {
+    question: "Can I organise weddings and corporate events?",
+    answer:
+      "You can contact King 11 Resort to discuss weddings, celebrations, corporate gatherings and private events. Our team can help you explore the available spaces and arrangements.",
+  },
+  {
+    question: "Does the resort offer dining facilities?",
+    answer:
+      "Guests can enjoy dining at the resort. Please contact our team for information about the current menu, dining timings and availability.",
+  },
+];
+
 const FAQ = () => {
-  // Only one FAQ can be open at a time
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const faqData = [
-    {
-      question: "Where is King 11 Resort located?",
-      answer:
-        "King 11 Resort is located in a peaceful setting, offering guests a comfortable stay away from the everyday rush. Please contact us for exact location and directions.",
-    },
-    {
-      question: "What kind of rooms are available?",
-      answer:
-        "King 11 Resort offers comfortable and well-appointed rooms designed for both short stays and extended visits. Room options may vary based on availability.",
-    },
-    {
-      question: "Can I book a room directly?",
-      answer:
-        "Yes, you can contact our team directly to check room availability, pricing and make a reservation.",
-    },
-    {
-      question: "Is King 11 suitable for families and groups?",
-      answer:
-        "Yes, King 11 Resort is suitable for families, friends and groups looking for a comfortable and relaxing stay.",
-    },
-    {
-      question: "How can I plan an event or special stay?",
-      answer:
-        "For events, celebrations or special arrangements, please contact our team. We will be happy to discuss your requirements and help plan your stay.",
-    },
-    {
-      question: "Does the resort have dining facilities?",
-      answer:
-        "Yes, guests can enjoy dining options at the resort. Please contact us for the current menu, timings and availability.",
-    },
-  ];
-
   const handleToggle = (index) => {
-    // If same FAQ is clicked, close it.
-    // Otherwise, open the new FAQ and automatically
-    // close the previously opened FAQ.
-    setActiveIndex((prevIndex) =>
-      prevIndex === index ? null : index
+    setActiveIndex((previousIndex) =>
+      previousIndex === index ? null : index
     );
   };
 
@@ -51,9 +48,7 @@ const FAQ = () => {
     <section className="faq-section">
       <div className="faq-wrapper">
 
-        {/* FAQ HEADER */}
         <div className="faq-header">
-
           <span className="faq-eyebrow">
             <span className="faq-eyebrow-line"></span>
             GOOD TO KNOW
@@ -62,74 +57,81 @@ const FAQ = () => {
           <h2 className="faq-heading section-heading">
             Frequently Asked
             <br />
-            Questions
+            <em>Questions</em>
           </h2>
 
-          <p className="faq-subheading">
-            Contact us if you have any questions about your stay,
-            rooms, dining, events or celebrations at King 11 Resort.
+          <p className="faq-subheading section-subheading">
+            Everything you need to know about your stay,
+            accommodation, dining and celebrations at King 11 Resort.
           </p>
-
         </div>
 
-
-        {/* FAQ GRID */}
         <div className="faq-grid">
-
           {faqData.map((faq, index) => {
-
             const isOpen = activeIndex === index;
+            const answerId = `faq-answer-${index}`;
 
             return (
-              <div
+              <article
                 className={`faq-item ${
                   isOpen ? "faq-item-active" : ""
                 }`}
-                key={index}
+                key={faq.question}
               >
-
-                {/* QUESTION */}
                 <button
                   type="button"
-                  className="faq-question"
+                  className="faq-question page-text"
                   onClick={() => handleToggle(index)}
                   aria-expanded={isOpen}
+                  aria-controls={answerId}
                 >
+                  <span className="faq-question-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
                   <span className="faq-question-text">
                     {faq.question}
                   </span>
 
-                  {/* PLUS / MINUS ICON */}
                   <span
                     className={`faq-icon ${
                       isOpen ? "faq-icon-open" : ""
                     }`}
+                    aria-hidden="true"
                   >
                     <span className="faq-icon-horizontal"></span>
                     <span className="faq-icon-vertical"></span>
                   </span>
-
                 </button>
 
-
-                {/* ANSWER */}
                 <div
+                  id={answerId}
                   className={`faq-answer-wrapper ${
                     isOpen ? "faq-answer-open" : ""
                   }`}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
                 >
                   <div className="faq-answer">
-
-                    <p>{faq.answer}</p>
-
+                    <p className="page-text">
+                      {faq.answer}
+                    </p>
                   </div>
                 </div>
-
-              </div>
+              </article>
             );
           })}
+        </div>
 
+        <div className="faq-contact">
+          <p className="faq-contact-text page-text">
+            Still have questions about your stay?
+          </p>
+
+          <a href="/contact" className="faq-contact-link">
+            Get in Touch
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
       </div>

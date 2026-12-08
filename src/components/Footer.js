@@ -1,19 +1,30 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
+const INSTAGRAM_URL = "https://www.instagram.com/kings_11_resort";
+
+const services = [
+  "Private Events",
+  "Weddings",
+  "Corporate Stays",
+  "Excursions",
+  "Airport Transfer",
+];
+
+const scrollToTop = () => {
+  try {
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { duration: 1.2 });
+      return;
+    }
+  } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 function Footer() {
   const currentYear = new Date().getFullYear();
-
-  const services = [
-    "Private Events",
-    "Weddings",
-    "Corporate Stays",
-    "Excursions",
-    "Airport Transfer",
-  ];
 
   return (
     <footer className="footer">
@@ -22,28 +33,24 @@ function Footer() {
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{
-          duration: 0.75,
-          ease: [0.22, 1, 0.36, 1],
-        }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* TOP COLUMNS */}
         <div className="footer-top">
-
           {/* BRAND */}
           <div className="footer-brand">
-            <Link to="/" className="footer-brand-name">
+            <Link to="/" className="footer-brand-name section-heading">
               King 11 Resort
             </Link>
 
-            <p className="footer-brand-tagline">
+            <p className="footer-brand-tagline page-text">
               A sanctuary of calm, luxury, and natural beauty — crafted
               for those who seek the extraordinary.
             </p>
 
             <div className="footer-social">
               <a
-                href="https://www.instagram.com/"
+                href={INSTAGRAM_URL}
                 className="footer-social-link"
                 aria-label="Instagram"
                 target="_blank"
@@ -55,104 +62,90 @@ function Footer() {
                   <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
                 </svg>
               </a>
-
-              <a
-                href="https://www.facebook.com/"
-                className="footer-social-link"
-                aria-label="Facebook"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-
-              <a
-                href="https://x.com/"
-                className="footer-social-link"
-                aria-label="X"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M4 4l16 16M20 4L4 20" />
-                </svg>
-              </a>
             </div>
           </div>
 
           {/* EXPLORE */}
           <div className="footer-column">
-            <span className="footer-col-title">Explore</span>
+            <span className="footer-col-title section-subheading">Explore</span>
 
             <ul className="footer-col-links">
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/rooms">Rooms & Suites</Link></li>
-              <li><Link to="/gallery">Gallery</Link></li>
-              <li><Link to="/contact">Contact & Booking</Link></li>
+              <li><Link className="page-text" to="/about">About Us</Link></li>
+              <li><Link className="page-text" to="/rooms">Rooms & Suites</Link></li>
+              <li><Link className="page-text" to="/gallery">Gallery</Link></li>
+              <li><Link className="page-text" to="/contact">Contact & Booking</Link></li>
             </ul>
           </div>
 
           {/* SERVICES */}
           <div className="footer-column">
-            <span className="footer-col-title">Services</span>
+            <span className="footer-col-title section-subheading">Services</span>
 
             <ul className="footer-col-links">
               {services.map((service) => (
                 <li key={service}>
-                  <Link to="/contact">{service}</Link>
+                  <Link className="page-text" to="/contact">{service}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* CONTACT */}
-          <div className="footer-column">
-            <span className="footer-col-title">Contact</span>
+          {/* CONTACT (back-to-top button sits in its bottom-right corner) */}
+          <div className="footer-column footer-contact">
+            <span className="footer-col-title section-subheading">Contact</span>
 
             <ul className="footer-col-links">
               <li>
-                <a href="tel:+18005464611">
+                <a className="page-text" href="tel:+18005464611">
                   +1 (800) KING-11
                 </a>
               </li>
-
               <li>
-                <a href="mailto:reservations@king11resort.com">
+                <a className="page-text" href="mailto:reservations@king11resort.com">
                   reservations@king11resort.com
                 </a>
               </li>
-
               <li>
-                <Link to="/contact">
+                <Link className="page-text" to="/contact">
                   Lakeside Hills, Nature Reserve District
                 </Link>
               </li>
             </ul>
+
+            <button
+              type="button"
+              className="footer-top-btn"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              title="Back to top"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 19V5" />
+                <path d="M5 12l7-7 7 7" />
+              </svg>
+            </button>
           </div>
         </div>
 
         {/* LARGE BRAND WORDMARK */}
         <div className="footer-wordmark-wrap">
-          <Link to="/" className="footer-wordmark">
+          <Link to="/" className="footer-wordmark section-heading">
             KING 11 RESORT
           </Link>
         </div>
 
         {/* BOTTOM BAR */}
         <div className="footer-bottom">
-          <span className="footer-copy">
+          <span className="footer-copy page-text">
             © {currentYear} King 11 Resort. All rights reserved.
           </span>
 
           <div className="footer-legal">
-            <Link to="/privacy-policy">Privacy Policy</Link>
-            <Link to="/terms">Terms of Use</Link>
-            <Link to="/cookie-policy">Cookie Settings</Link>
+            <Link className="page-text" to="/privacy-policy">Privacy Policy</Link>
+            <Link className="page-text" to="/terms">Terms of Use</Link>
+            <Link className="page-text" to="/cookie-policy">Cookie Settings</Link>
           </div>
         </div>
-
       </motion.div>
     </footer>
   );

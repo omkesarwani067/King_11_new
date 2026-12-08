@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import PageBanner from "../components/PageBanner";
 import "./Room.css";
@@ -142,17 +143,28 @@ const Rooms = () => {
 
       <section className="rooms-section">
         <div className="rooms-container">
+
+          {/* Section Heading */}
+
           <div className="rooms-heading">
-            <span className="rooms-eyebrow">STAY WITH COMFORT</span>
+            <span className="rooms-eyebrow">
+              <span className="rooms-eyebrow-line"></span>
+              STAY WITH COMFORT
+              <span className="rooms-eyebrow-line"></span>
+            </span>
 
-            <h2 className="section-heading">Find Your Perfect Stay</h2>
+            <h2 className="section-heading rooms-main-title">
+              Find Your Perfect Stay
+            </h2>
 
-            <p>
+            <p className="section-subheading rooms-subheading">
               Discover thoughtfully designed rooms and suites
               created to make your stay relaxing, comfortable,
               and memorable.
             </p>
           </div>
+
+          {/* Room Category Filters */}
 
           <div
             className="rooms-filters"
@@ -174,27 +186,40 @@ const Rooms = () => {
             ))}
           </div>
 
+          {/* Rooms Grid */}
+
           <div className="rooms-grid">
             {filteredRooms.map((room) => (
               <article className="room-card" key={room.id}>
+
                 <div className="room-card-image">
                   <img
                     src={room.image}
                     alt={room.alt || room.title}
                     loading="lazy"
                   />
+
+                  <span className="room-image-category">
+                    {room.category}
+                  </span>
                 </div>
 
                 <div className="room-card-content">
+
                   <h3 className="room-card-title">
                     {room.title}
                   </h3>
 
-                  <p className="room-card-meta">
-                    {room.area} <span>/</span> View Varies
-                  </p>
+                  <div className="room-card-meta page-text">
+                    <span className="room-area-icon" aria-hidden="true">
+                      ◇
+                    </span>
+                    {room.area}
+                    <span className="room-meta-divider">/</span>
+                    View Varies
+                  </div>
 
-                  <p className="room-card-description">
+                  <p className="room-card-description page-text">
                     {room.description}
                   </p>
 
@@ -204,6 +229,7 @@ const Rooms = () => {
                       href={room.detailsLink}
                     >
                       Room Details
+                      <span aria-hidden="true">↗</span>
                     </a>
 
                     <a
@@ -213,16 +239,20 @@ const Rooms = () => {
                       View Rates
                     </a>
                   </div>
+
                 </div>
               </article>
             ))}
           </div>
 
+          {/* Empty State */}
+
           {filteredRooms.length === 0 && (
-            <p className="rooms-empty">
+            <p className="rooms-empty page-text">
               No rooms are available in this category.
             </p>
           )}
+
         </div>
       </section>
     </main>

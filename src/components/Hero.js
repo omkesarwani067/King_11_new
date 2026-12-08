@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
@@ -21,15 +20,11 @@ const Hero = () => {
     ).matches;
 
     if (prefersReducedMotion) {
-      gsap.set(image, {
-        scale: 1,
-        y: 0,
-      });
+      gsap.set(image, { scale: 1, y: 0 });
       return;
     }
 
     const ctx = gsap.context(() => {
-      // Continuous cinematic camera movement
       gsap.to(image, {
         scale: 1.16,
         y: "-1.5%",
@@ -50,12 +45,8 @@ const Hero = () => {
   };
 
   return (
-    <section
-      className="hero-section"
-      ref={heroRef}
-      data-no-reveal
-    >
-      {/* Original Background Image */}
+    <section className="hero-section" ref={heroRef} data-no-reveal>
+      {/* Background Image */}
       <img
         className="hero-bg-image"
         src={heroImage}
@@ -63,14 +54,12 @@ const Hero = () => {
         fetchPriority="high"
       />
 
-      {/* Black Overlay */}
+      {/* Overlay */}
       <div className="hero-overlay"></div>
 
-      {/* Center Content */}
+      {/* Text Content */}
       <div className="hero-content">
-        <span className="hero-eyebrow">
-          WELCOME TO OUR RETREAT
-        </span>
+        <span className="hero-eyebrow">WELCOME TO OUR RETREAT</span>
 
         <h1 className="hero-heading">
           Experience Comfort.
@@ -86,10 +75,7 @@ const Hero = () => {
 
       {/* Booking Form */}
       <div className="hero-booking-wrapper">
-        <form
-          className="hero-booking-form"
-          onSubmit={handleBookingSubmit}
-        >
+        <form className="hero-booking-form" onSubmit={handleBookingSubmit}>
           {/* Name */}
           <div className="hero-form-field hero-name-field">
             <label htmlFor="hero-name">NAME</label>
@@ -97,6 +83,7 @@ const Hero = () => {
               id="hero-name"
               type="text"
               placeholder="Your Name"
+              autoComplete="name"
             />
           </div>
 
@@ -107,6 +94,7 @@ const Hero = () => {
               id="hero-email"
               type="email"
               placeholder="Your Email"
+              autoComplete="email"
             />
           </div>
 
@@ -124,20 +112,20 @@ const Hero = () => {
             </select>
           </div>
 
-          {/* Check In */}
-          <div className="hero-form-field hero-date-field">
+          {/* Check In (hidden on phones) */}
+          <div className="hero-form-field hero-date-field hero-checkin-field hero-extra-field">
             <label htmlFor="hero-checkin">CHECK IN</label>
             <input id="hero-checkin" type="date" />
           </div>
 
-          {/* Check Out */}
-          <div className="hero-form-field hero-date-field">
+          {/* Check Out (hidden on phones) */}
+          <div className="hero-form-field hero-date-field hero-checkout-field hero-extra-field">
             <label htmlFor="hero-checkout">CHECK OUT</label>
             <input id="hero-checkout" type="date" />
           </div>
 
-          {/* Adults */}
-          <div className="hero-form-field hero-small-field">
+          {/* Adults (hidden on phones) */}
+          <div className="hero-form-field hero-small-field hero-adults-field hero-extra-field">
             <label htmlFor="hero-adults">ADULTS</label>
             <select id="hero-adults" defaultValue="1">
               <option value="1">1</option>
@@ -149,8 +137,8 @@ const Hero = () => {
             </select>
           </div>
 
-          {/* Children */}
-          <div className="hero-form-field hero-small-field">
+          {/* Children (hidden on phones) */}
+          <div className="hero-form-field hero-small-field hero-children-field hero-extra-field">
             <label htmlFor="hero-children">CHILDREN</label>
             <select id="hero-children" defaultValue="0">
               <option value="0">0</option>
@@ -162,10 +150,7 @@ const Hero = () => {
           </div>
 
           {/* Submit */}
-          <button
-            type="submit"
-            className="hero-booking-button"
-          >
+          <button type="submit" className="hero-booking-button">
             REQUEST BOOKING
           </button>
         </form>

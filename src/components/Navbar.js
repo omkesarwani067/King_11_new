@@ -13,6 +13,13 @@ const NAV_ITEMS = [
   { name: 'Contact', path: '/contact' },
 ]
 
+const scrollToTop = () => {
+  try {
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true })
+  } catch (e) {}
+  window.scrollTo(0, 0)
+}
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -20,13 +27,37 @@ function Navbar() {
   const navigate = useNavigate()
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Route change: close menu + go to top (or to #section)
+  useEffect(() => {
+    setMenuOpen(false)
+
+    if (location.hash) {
+      const t = setTimeout(() => {
+        const el = document.getElementById(location.hash.slice(1))
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+        else scrollToTop()
+      }, 150)
+      return () => clearTimeout(t)
+    }
+
+    scrollToTop()
+  }, [location.pathname, location.hash])
+
   const handleNavClick = (item, e) => {
     setMenuOpen(false)
+
     if (item.path.startsWith('/#')) {
       e.preventDefault()
       const targetId = item.path.replace('/#', '')
@@ -36,6 +67,20 @@ function Navbar() {
       } else {
         navigate(item.path)
       }
+      return
+    }
+
+    if (location.pathname === item.path && !location.hash) {
+      e.preventDefault()
+      scrollToTop()
+    }
+  }
+
+  const handleLogoClick = (e) => {
+    setMenuOpen(false)
+    if (location.pathname === '/' && !location.hash) {
+      e.preventDefault()
+      scrollToTop()
     }
   }
 
@@ -51,7 +96,17 @@ function Navbar() {
     navigate('/contact')
   }
 
-  const visibleItems = scrolled ? [NAV_ITEMS[0]] : NAV_ITEMS
+  const renderLink = (item, hidden = false) => {
+    const common = {
+      onClick: (e) => handleNavClick(item, e),
+      tabIndex: hidden ? -1 : 0,
+    }
+    return item.path.startsWith('/#') ? (
+      <a href={item.path} {...common}>{item.name}</a>
+    ) : (
+      <Link to={item.path} {...common}>{item.name}</Link>
+    )
+  }
 
   return (
     <motion.nav
@@ -60,84 +115,58 @@ function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
+      <Link to="/" className="navbar-logo" onClick={handleLogoClick}>
         <img src={logoImg} alt="King 11 Resort" className="navbar-logo-img" />
       </Link>
 
-      <motion.div
-        className="navbar-inner"
-        layout
-        transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.7 }}
-      >
+      <div className="navbar-inner">
+        {/* Links are always mounted; CSS collapses them when scrolled */}
         <ul className="navbar-links">
-          <AnimatePresence initial={false} mode="popLayout">
-            {visibleItems.map((item) => (
-              <motion.li
+          {NAV_ITEMS.map((item, i) => {
+            const collapsible = i !== 0
+            const hidden = collapsible && scrolled
+            return (
+              <li
                 key={item.name}
-                layout
-                initial={{ opacity: 0, scale: 0.85, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.85, filter: 'blur(4px)' }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className={collapsible ? `nav-collapsible ${hidden ? 'is-collapsed' : ''}` : ''}
+                aria-hidden={hidden || undefined}
               >
-                {item.path.startsWith('/#') ? (
-                  <a
-                    href={item.path}
-                    onClick={(e) => handleNavClick(item, e)}
-                  >
-                    {item.name}
-                  </a>
-                ) : (
-                  <Link
-                    to={item.path}
-                    onClick={(e) => handleNavClick(item, e)}
-                  >
-                    {item.name}
-                  </Link>
-                )}
-              </motion.li>
-            ))}
-          </AnimatePresence>
+                {renderLink(item, hidden)}
+              </li>
+            )
+          })}
         </ul>
 
-        <motion.button layout className="navbar-book-btn" onClick={handleBookNow}>
+        <button className="navbar-book-btn" onClick={handleBookNow}>
           Book Now
-        </motion.button>
+        </button>
 
-        <AnimatePresence initial={false}>
-          {scrolled && (
-            <motion.button
-              key="ham-desktop"
-              layout
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="navbar-hamburger navbar-hamburger-desktop"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              <span />
-              <span />
-              <span />
-            </motion.button>
-          )}
-        </AnimatePresence>
+        <button
+          className="navbar-hamburger navbar-hamburger-desktop"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label="Toggle menu"
+          tabIndex={scrolled ? 0 : -1}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
 
         <button
           className="navbar-hamburger navbar-hamburger-mobile"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
         >
           <span />
           <span />
           <span />
         </button>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {menuOpen && (
           <motion.ul
+            key="dropdown"
             className="navbar-dropdown"
             initial={{ opacity: 0, y: -10, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -145,23 +174,7 @@ function Navbar() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             {NAV_ITEMS.map((item) => (
-              <li key={item.name}>
-                {item.path.startsWith('/#') ? (
-                  <a
-                    href={item.path}
-                    onClick={(e) => handleNavClick(item, e)}
-                  >
-                    {item.name}
-                  </a>
-                ) : (
-                  <Link
-                    to={item.path}
-                    onClick={(e) => handleNavClick(item, e)}
-                  >
-                    {item.name}
-                  </Link>
-                )}
-              </li>
+              <li key={item.name}>{renderLink(item)}</li>
             ))}
           </motion.ul>
         )}

@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "./HomeAbout.css";
@@ -42,15 +41,10 @@ const HomeAbout = () => {
   }, []);
 
   return (
-    <section
-      className="h-about container"
-      ref={sectionRef}
-    >
+    <section className="h-about container" ref={sectionRef}>
       <div className="h-about-container">
-
         {/* LEFT MEDIA AREA */}
         <div className="h-about-media">
-
           {/* Main Video */}
           <div className="h-about-main-media h-about-clip-main">
             <video
@@ -66,9 +60,7 @@ const HomeAbout = () => {
           {/* Luxury Badge */}
           <div className="h-about-badge h-about-reveal-item">
             <span className="h-about-badge-number">II</span>
-            <span className="h-about-badge-text">
-              YEARS OF LUXURY
-            </span>
+            <span className="h-about-badge-text">YEARS OF LUXURY</span>
           </div>
 
           {/* Bottom Right Video */}
@@ -82,12 +74,10 @@ const HomeAbout = () => {
               playsInline
             />
           </div>
-
         </div>
 
         {/* RIGHT CONTENT */}
         <div className="h-about-content">
-
           {/* Eyebrow */}
           <div className="h-about-eyebrow h-about-reveal-item">
             <span className="h-about-eyebrow-line"></span>
@@ -95,10 +85,10 @@ const HomeAbout = () => {
             <span className="h-about-eyebrow-line"></span>
           </div>
 
-          {/* Heading */}
+          {/* Heading (br is hidden on mobile so it wraps into 2 lines) */}
           <h2 className="h-about-heading h-about-reveal-item section-heading">
-            Where Luxury Meets
-            <br />
+            Where Luxury Meets{" "}
+            <br className="h-about-br" />
             Nature
           </h2>
 
@@ -120,28 +110,20 @@ const HomeAbout = () => {
 
           {/* Statistics */}
           <div className="h-about-stats h-about-reveal-item">
-
             <div className="h-about-stat">
               <span className="h-about-stat-number">500+</span>
-              <span className="h-about-stat-label">
-                HAPPY GUESTS
-              </span>
+              <span className="h-about-stat-label">HAPPY GUESTS</span>
             </div>
 
             <div className="h-about-stat">
               <span className="h-about-stat-number">24</span>
-              <span className="h-about-stat-label">
-                LUXURY SUITES
-              </span>
+              <span className="h-about-stat-label">LUXURY SUITES</span>
             </div>
 
             <div className="h-about-stat">
               <span className="h-about-stat-number">4.9</span>
-              <span className="h-about-stat-label">
-                GUEST RATING
-              </span>
+              <span className="h-about-stat-label">GUEST RATING</span>
             </div>
-
           </div>
 
           {/* Action Button */}
@@ -151,7 +133,6 @@ const HomeAbout = () => {
               <span className="h-about-button-arrow">→</span>
             </Link>
           </div>
-
         </div>
       </div>
     </section>

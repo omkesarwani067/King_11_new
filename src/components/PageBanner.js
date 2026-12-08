@@ -12,43 +12,24 @@ const PageBanner = ({
   return (
     <section
       className="page-banner"
-      style={{
-        backgroundImage: `url(${backgroundImage})`,
-      }}
+      style={{ backgroundImage: `url(${backgroundImage})` }}
     >
-      {/* Background Overlay */}
-      <div className="page-banner-overlay"></div>
+      <div className="page-banner-overlay" aria-hidden="true"></div>
 
-      {/* Banner Content */}
       <div className="page-banner-content">
+        <h1 className="page-banner-title">{title}</h1>
 
-        {/* Page Title */}
-        <h1 className="page-banner-title">
-          {title}
-        </h1>
-
-        {/* Breadcrumb */}
-        <div className="page-banner-breadcrumb">
-
-          <Link to={homeLink}>
-            {homeText}
-          </Link>
-
-          <span className="page-banner-separator">
+        <nav className="page-banner-breadcrumb" aria-label="Breadcrumb">
+          <Link to={homeLink}>{homeText}</Link>
+          <span className="page-banner-separator" aria-hidden="true">
             &gt;
           </span>
+          <span className="page-banner-current">{currentPage || title}</span>
+        </nav>
 
-          <span className="page-banner-current">
-            {currentPage || title}
-          </span>
-
-        </div>
-
-        {/* Animated Vertical Line */}
-        <div className="page-banner-line-wrapper">
+        <div className="page-banner-line-wrapper" aria-hidden="true">
           <span className="page-banner-line"></span>
         </div>
-
       </div>
     </section>
   );

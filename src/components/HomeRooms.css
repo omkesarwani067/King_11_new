@@ -76,24 +76,29 @@
 }
 
 /* =====================================================
-   CONTROLS
+   CONTROLS (square buttons)
    ===================================================== */
 .home-rooms-controls {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   opacity: 0;
   transform: translateY(14px);
 }
 
 .home-rooms-prev,
 .home-rooms-next {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 1px solid var(--hr-ink);
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;                 /* square */
+  border: 1.5px solid var(--hr-ink);
   background: transparent;
   color: var(--hr-ink);
   font-size: 20px;
+  line-height: 1;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease;
 }
@@ -128,7 +133,7 @@
 .home-rooms-slide.is-right { z-index: 1; }
 
 /* =====================================================
-   CARD (wider, shorter, black border, rounded)
+   CARD
    ===================================================== */
 .home-room-anim {
   height: 100%;
@@ -301,21 +306,45 @@
 }
 
 /* =====================================================
-   TABLET / MOBILE
+   TABLET / MOBILE (<= 991px)
+   Layout: heading -> cards -> square arrows below
    ===================================================== */
 @media (max-width: 991px) {
-  .home-rooms { padding: 80px 0; }
+  .home-rooms {
+    padding: 64px 0 56px;
+  }
 
-  .home-rooms-header {
+  /* beat .container { width: 80% !important } from App.css */
+  .home-rooms .home-rooms-container {
+    width: 100% !important;
+    max-width: 760px;
+    padding: 0 22px;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 40px;
+  }
+
+  /* flatten header so the controls can move below the slider */
+  .home-rooms-header {
+    display: contents;
   }
 
   .home-rooms-heading-content,
   .home-rooms.is-inview .home-rooms-heading-content {
+    order: 1;
+    max-width: none;
+    margin-bottom: 28px;
     transform: none;
     transition: none;
+  }
+
+  .home-rooms-slider-wrapper {
+    order: 2;
+  }
+
+  .home-rooms-controls {
+    order: 3;
+    justify-content: flex-start;
+    margin-top: 22px;
   }
 
   .home-rooms.is-inview .home-rooms-controls {
@@ -344,9 +373,84 @@
   .home-rooms-slide.is-right { z-index: auto; }
 }
 
+/* =====================================================
+   MOBILE (<= 575px): compact
+   ===================================================== */
 @media (max-width: 575px) {
-  .home-room-content { padding: 18px 18px 20px; }
-  .home-room-title { font-size: 20px; }
+  .home-rooms {
+    padding: 52px 0 44px;
+  }
+
+  .home-rooms .home-rooms-container {
+    padding: 0 18px;
+  }
+
+  .home-rooms-heading-content,
+  .home-rooms.is-inview .home-rooms-heading-content {
+    margin-bottom: 22px;
+  }
+
+  .home-rooms-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
+  }
+
+  /* .section-heading forces 68px !important in App.css */
+  .home-rooms .home-rooms-title {
+    font-size: clamp(30px, 9vw, 40px) !important;
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+
+  .home-rooms-subheading {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .home-room-image-wrap {
+    aspect-ratio: 16 / 9.5;
+  }
+
+  .home-room-content {
+    padding: 16px 16px 18px;
+  }
+
+  .home-room-title {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+
+  .home-room-details {
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    margin-bottom: 8px;
+  }
+
+  .home-room-description {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .home-room-btn {
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+
+  .home-rooms-controls {
+    margin-top: 18px;
+  }
+
+  .home-rooms-prev,
+  .home-rooms-next {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+  }
 }
 
 /* =====================================================

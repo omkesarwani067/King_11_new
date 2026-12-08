@@ -12,10 +12,9 @@
   justify-content: space-between;
   background: transparent;
   box-sizing: border-box;
-  transition: padding 0.4s ease;
 }
 
-/* Logo — back to circle, shadows removed */
+/* Logo */
 .navbar-logo {
   display: flex;
   align-items: center;
@@ -38,13 +37,13 @@
   display: block;
 }
 
-/* Glass pill — no box-shadow */
+/* Glass pill (width follows content, so collapsing links shrinks it smoothly) */
 .navbar-inner {
   order: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 0;
   padding: 12px 30px;
   overflow: hidden;
 
@@ -64,19 +63,34 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.navbar.scrolled .navbar-links {
-  gap: 18px;
-}
-
 .navbar-links li {
   display: flex;
   align-items: center;
+}
+
+/* Collapsible links: animate max-width/opacity instead of mount/unmount */
+.nav-collapsible {
+  max-width: 160px;
+  margin-left: 28px;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.nav-collapsible.is-collapsed {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .navbar-links li a {
@@ -123,6 +137,7 @@
   border: none;
   border-radius: 999px;
   padding: 10px 22px;
+  margin-left: 24px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -150,15 +165,32 @@
   width: 22px;
   height: 1.5px;
   background: #f5efe6;
-  transition: all 0.3s ease;
+}
+
+/* Desktop hamburger: always mounted, grows in when scrolled */
+.navbar-hamburger-desktop {
+  display: flex;
+  max-width: 0;
+  margin-left: 0;
+  padding: 4px 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.navbar.scrolled .navbar-hamburger-desktop {
+  max-width: 30px;
+  margin-left: 18px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .navbar-hamburger-mobile {
   display: none;
-}
-
-.navbar.scrolled .navbar-hamburger-desktop {
-  display: flex;
 }
 
 .navbar-dropdown {
@@ -197,7 +229,7 @@
   background: rgba(197, 168, 128, 0.08);
 }
 
-/* Mobile: logo + hamburger only. No Book Now (hero already has booking bar). */
+/* Mobile: logo + hamburger only */
 @media (max-width: 900px) {
   .navbar {
     padding: 16px 16px;
@@ -216,14 +248,8 @@
     margin-left: auto;
   }
 
-  .navbar-links {
-    display: none;
-  }
-
-  .navbar-book-btn {
-    display: none;
-  }
-
+  .navbar-links,
+  .navbar-book-btn,
   .navbar-hamburger-desktop {
     display: none !important;
   }

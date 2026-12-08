@@ -1,12 +1,18 @@
-/* =========================================================
-   CORPORATE EVENTS  (pinned horizontal scroll)
-   layout = %   |   text = rem   |   section = vw/vh   |   borders = px
-========================================================= */
+
+/* =========================================
+   CORPORATE EVENTS
+========================================= */
+
+.ce-wrapper {
+  width: 100%;
+  position: relative;
+}
 
 .ce-section {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  min-height: 650px;
   overflow: hidden;
   background: #242621;
   color: #f5f1e7;
@@ -22,12 +28,13 @@
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 
-/* =========================================================
-   THREE CANVAS + VIGNETTE
-========================================================= */
+/* =========================================
+   BACKGROUND PARTICLES
+========================================= */
 
 .ce-canvas {
   position: absolute;
@@ -43,6 +50,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+
   background: radial-gradient(
     ellipse at center,
     rgba(27, 46, 39, 0) 40%,
@@ -51,9 +59,9 @@
 }
 
 
-/* =========================================================
+/* =========================================
    HEADER
-========================================================= */
+========================================= */
 
 .ce-head {
   position: absolute;
@@ -68,6 +76,10 @@
   gap: 5%;
 }
 
+.ce-heading-content {
+  max-width: 70%;
+}
+
 .ce-eyebrow {
   display: block;
   margin-bottom: 1rem;
@@ -79,12 +91,12 @@
   letter-spacing: 0.3em;
 }
 
-.ce-title {
+.ce-section .ce-title {
   margin: 0;
 
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.2rem, 4.2vw, 4.2rem);
-  font-weight: 400;
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem) !important;
+  font-weight: 400 !important;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: #f5f1e7;
@@ -105,17 +117,16 @@
 }
 
 
-/* =========================================================
-   VIEWPORT + TRACK
-   track is 200% of the screen, children are sized in % of it
-========================================================= */
+/* =========================================
+   HORIZONTAL VIEWPORT
+========================================= */
 
 .ce-viewport {
   position: absolute;
-  left: 0;
   top: 27%;
+  left: 0;
   width: 100%;
-  height: 58%;
+  height: 62%;
   z-index: 2;
 }
 
@@ -123,25 +134,29 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 200%;
-  height: 100%;
 
   display: flex;
   align-items: stretch;
-  gap: 1.5%;
+  gap: 1.5vw;
+
+  width: max-content;
+  height: 100%;
+
+  padding-left: 5vw;
+  padding-right: 5vw;
 
   will-change: transform;
 }
 
 
-/* =========================================================
+/* =========================================
    INTRO PANEL
-========================================================= */
+========================================= */
 
 .ce-intro {
   position: relative;
-  flex: 0 0 18%;
-  margin-left: 5%;
+  flex: 0 0 18vw;
+  height: 100%;
 
   overflow: hidden;
   border-radius: 16px;
@@ -151,14 +166,17 @@
 .ce-intro img {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
 }
 
 .ce-intro-shade {
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     180deg,
     rgba(10, 20, 16, 0.55) 0%,
@@ -169,19 +187,23 @@
 .ce-intro-frame {
   position: absolute;
   inset: 14px;
+
   border: 1px solid rgba(245, 241, 231, 0.55);
   border-radius: 12px;
+
   pointer-events: none;
 }
 
 .ce-intro-body {
   position: absolute;
   inset: 0;
+
   padding: 2.5rem 2.25rem;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: flex-start;
 }
 
 .ce-intro-body h3 {
@@ -191,6 +213,7 @@
   font-size: clamp(1.4rem, 2vw, 2.1rem);
   font-weight: 500;
   line-height: 1.2;
+
   color: #f5f1e7;
 }
 
@@ -199,11 +222,14 @@
 
   font-size: 0.9rem;
   line-height: 1.75;
+
   color: rgba(245, 241, 231, 0.85);
 }
 
 .ce-intro-link {
-  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   padding: 0.85rem 1.75rem;
 
@@ -215,6 +241,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
+
   text-decoration: none;
   text-transform: uppercase;
 
@@ -227,36 +254,35 @@
 }
 
 
-/* =========================================================
-   CARDS
-========================================================= */
+/* =========================================
+   EVENT CARDS
+========================================= */
 
 .ce-card {
   position: relative;
-  flex: 0 0 14%;
+  flex: 0 0 14vw;
+  height: 100%;
 
   overflow: hidden;
   border-radius: 16px;
+
   border: 1px solid rgba(197, 160, 82, 0.3);
   background: #14211c;
 
-  transition: transform 0.5s ease, border-color 0.5s ease;
-}
-
-.ce-card:last-child {
-  margin-right: 5%;
+  transition: border-color 0.4s ease;
 }
 
 .ce-card:hover {
-  transform: translateY(-8px);
   border-color: #c5a052;
 }
 
 .ce-card-img {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   will-change: transform;
 }
@@ -264,6 +290,7 @@
 .ce-card-shade {
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     to top,
     rgba(10, 20, 16, 0.92) 0%,
@@ -280,6 +307,7 @@
   font-family: "Jost", sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.25em;
+
   color: #c5a052;
 }
 
@@ -288,6 +316,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+
   padding: 1.75rem 1.5rem;
 }
 
@@ -298,6 +327,7 @@
   font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.2;
+
   color: #f5f1e7;
 }
 
@@ -306,123 +336,231 @@
 
   font-size: 0.85rem;
   line-height: 1.65;
+
   color: rgba(245, 241, 231, 0.75);
 }
 
 
-/* =========================================================
-   PROGRESS
-========================================================= */
-
-.ce-progress {
-  position: absolute;
-  left: 5%;
-  bottom: 5%;
-  width: 90%;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  gap: 2%;
-}
-
-.ce-bar {
-  position: relative;
-  flex: 1;
-  height: 1px;
-  background: rgba(245, 241, 231, 0.2);
-}
-
-.ce-bar-fill {
-  position: absolute;
-  inset: 0;
-  background: #c5a052;
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.ce-count {
-  font-family: "Jost", sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  color: rgba(245, 241, 231, 0.8);
-}
-
-
-/* =========================================================
+/* =========================================
    TABLET
-========================================================= */
+========================================= */
 
 @media (max-width: 991px) {
 
+  .ce-head {
+    top: 10%;
+  }
+
+  .ce-heading-content {
+    max-width: 60%;
+  }
+
+  .ce-section .ce-title {
+    font-size: clamp(2.2rem, 5.5vw, 3.5rem) !important;
+  }
+
   .ce-sub {
-    width: 38%;
+    width: 35%;
+    font-size: 0.85rem;
+  }
+
+  .ce-viewport {
+    top: 32%;
+    height: 58%;
   }
 
   .ce-track {
-    width: 300%;
+    gap: 2vw;
   }
 
   .ce-intro {
-    flex-basis: 12%;
+    flex-basis: 25vw;
   }
 
   .ce-card {
-    flex-basis: 9.5%;
+    flex-basis: 20vw;
   }
 
+  .ce-intro-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .ce-card-body {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .ce-card-body h4 {
+    font-size: 1.2rem;
+  }
 }
 
 
-/* =========================================================
+/* =========================================
    MOBILE
-========================================================= */
+========================================= */
 
 @media (max-width: 767px) {
 
+  .ce-section {
+    height: 100vh;
+    min-height: 700px;
+  }
+
   .ce-head {
-    top: 5%;
-    flex-direction: column;
-    align-items: flex-start;
+    top: 90px;
+    left: 7%;
+    width: 86%;
+
+    display: block;
+  }
+
+  .ce-heading-content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .ce-eyebrow {
+    margin-bottom: 0.85rem;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+  }
+
+  .ce-section .ce-title {
+    max-width: 100%;
+    margin: 0;
+
+    font-size: clamp(2.1rem, 9vw, 2.7rem) !important;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
   }
 
   .ce-sub {
     display: none;
   }
 
+  /* Panel begins after the complete heading */
+
   .ce-viewport {
-    top: 24%;
-    height: 62%;
+    top: 300px;
+    bottom: 5%;
+    height: auto;
+
+    width: 100%;
   }
 
   .ce-track {
-    width: 400%;
-    gap: 2%;
+    gap: 16px;
+
+    height: 100%;
+    width: max-content;
+
+    padding-left: 7%;
+    padding-right: 7%;
   }
+
+  /* Intro panel */
 
   .ce-intro {
-    flex-basis: 20%;
-    margin-left: 4%;
+    flex: 0 0 82vw;
+    border-radius: 14px;
   }
 
-  .ce-card {
-    flex-basis: 18%;
-  }
-
-  .ce-card:last-child {
-    margin-right: 4%;
+  .ce-intro-frame {
+    inset: 10px;
+    border-radius: 10px;
   }
 
   .ce-intro-body {
-    padding: 1.75rem 1.5rem;
+    padding: 1.6rem 1.35rem;
+  }
+
+  .ce-intro-body h3 {
+    font-size: 1.4rem;
+    line-height: 1.25;
   }
 
   .ce-intro-body p {
     font-size: 0.8rem;
+    line-height: 1.65;
+  }
+
+  .ce-intro-link {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.68rem;
+  }
+
+  /* Event cards */
+
+  .ce-card {
+    flex: 0 0 72vw;
+    border-radius: 14px;
+  }
+
+  .ce-card-num {
+    top: 1rem;
+    left: 1.1rem;
+  }
+
+  .ce-card-body {
+    padding: 1.35rem 1.1rem;
   }
 
   .ce-card-body h4 {
     font-size: 1.2rem;
   }
 
+  .ce-card-body p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .ce-section {
+    min-height: 680px;
+  }
+
+  .ce-head {
+    top: 84px;
+  }
+
+  .ce-section .ce-title {
+    font-size: 2.15rem !important;
+  }
+
+  .ce-viewport {
+    top: 275px;
+    bottom: 5%;
+  }
+
+  .ce-intro {
+    flex-basis: 84vw;
+  }
+
+  .ce-intro-body {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .ce-intro-body h3 {
+    font-size: 1.2rem;
+  }
+
+  .ce-intro-body p {
+    font-size: 0.76rem;
+  }
+
+  .ce-card {
+    flex-basis: 75vw;
+  }
+
+  .ce-card-body h4 {
+    font-size: 1.1rem;
+  }
 }

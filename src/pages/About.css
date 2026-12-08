@@ -1,11 +1,13 @@
 /* =========================================================
    GLOBAL ABOUT PAGE
+   NOTE: .section-heading (App.css) forces 68px !important,
+   so every heading size below uses !important on purpose.
 ========================================================= */
 
 .about-page {
   width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: Lenis / sticky safe */
   background: #ffffff;
 }
 
@@ -15,29 +17,6 @@
   box-sizing: border-box;
 }
 
-
-/* =========================================================
-   PAGE BANNER FIX
-========================================================= */
-
-/*
-   Important:
-   If PageBanner.css has sticky/absolute positioning,
-   this keeps the banner in normal document flow on About page.
-*/
-
-.about-page .about-hero {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-
-  width: 100%;
-  margin: 0;
-  z-index: 1;
-}
-
-
 /* =========================================================
    ABOUT SECTION
 ========================================================= */
@@ -45,45 +24,25 @@
 .about-section-1 {
   width: 100%;
   padding: 100px 6%;
-
   background: #f5f1e7;
-
   overflow: hidden;
 }
-
-
-/* =========================================================
-   CONTAINER
-========================================================= */
 
 .about-section-1-container {
   width: 100%;
   max-width: 1250px;
-
   margin: 0 auto;
-
   display: grid;
   grid-template-columns: 48% 52%;
-
   align-items: center;
-
   gap: 60px;
 }
 
-
-/* =========================================================
-   LEFT GALLERY
-========================================================= */
-
+/* LEFT GALLERY */
 .about-section-1-gallery {
   width: 100%;
   position: relative;
 }
-
-
-/* =========================================================
-   MAIN IMAGE
-========================================================= */
 
 .about-section-1-main-image {
   width: 100%;
@@ -94,26 +53,36 @@
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.09);
   position: relative;
   background: #1b2e27;
+  isolation: isolate;
+  transform: translateZ(0);
 }
 
-.about-section-1-main-image img {
+.about-main-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
   object-position: center 32%;
-  transition: transform 0.6s ease;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s ease,
+    transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform;
 }
 
-.about-section-1-main-image:hover img {
+.about-main-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about-section-1-main-image:hover .about-main-img.active {
   transform: scale(1.03);
 }
 
-
-/* =========================================================
-   THUMBNAILS
-========================================================= */
-
+/* THUMBNAILS */
 .about-section-1-thumbnails {
   width: 100%;
   display: flex;
@@ -131,8 +100,11 @@
   border-radius: 16px;
   border: 2px solid rgba(197, 168, 128, 0.28);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   background: #1b2e27;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .about-section-1-thumbnail img {
@@ -154,21 +126,12 @@
   box-shadow: 0 12px 26px rgba(197, 160, 82, 0.25);
 }
 
-
-/* =========================================================
-   RIGHT CONTENT
-========================================================= */
-
+/* RIGHT CONTENT */
 .about-section-1-content {
   width: 100%;
   padding-left: 15px;
   max-width: 100%;
 }
-
-
-/* =========================================================
-   EYEBROW
-========================================================= */
 
 .about-section-1-eyebrow {
   display: inline-flex;
@@ -191,25 +154,15 @@
   background: #c5a052;
 }
 
-
-/* =========================================================
-   HEADING
-========================================================= */
-
-.about-section-1-content h2 {
+.about-section-1-content .about-story-heading {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 4.4vw, 62px);
+  font-size: clamp(40px, 4.4vw, 62px) !important;
   line-height: 1.14;
-  font-weight: 500;
+  font-weight: 500 !important;
   color: #1a2420;
   letter-spacing: -1px;
 }
-
-
-/* =========================================================
-   LEAD & DESCRIPTION
-========================================================= */
 
 .about-section-1-lead {
   margin: 22px 0 14px;
@@ -230,11 +183,7 @@
   font-weight: 400;
 }
 
-
-/* =========================================================
-   FEATURES
-========================================================= */
-
+/* FEATURES */
 .about-section-1-features {
   display: flex;
   align-items: center;
@@ -262,7 +211,10 @@
   color: #9d7b38;
   font-size: 18px;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .about-section-1-feature:hover .about-section-1-feature-icon {
@@ -279,396 +231,255 @@
   font-weight: 600;
 }
 
-
 /* =========================================================
    AMENITIES SECTION
 ========================================================= */
 
 .amenities-section {
   width: 100%;
-
   padding: 45px 25px;
-
   background: #ffffff;
-
   overflow: hidden;
 }
-
-
-/* =========================================================
-   AMENITIES HEADING
-========================================================= */
 
 .amenities-heading {
   width: 100%;
   max-width: 760px;
-
   margin: 0 auto 55px;
-
   text-align: center;
 }
 
 .amenities-subtitle {
   display: block;
-
   margin-bottom: 12px;
-
   font-size: 12px;
-
   font-weight: 600;
-
   letter-spacing: 4px;
-
   text-transform: uppercase;
-
   color: #8b7355;
 }
 
-.amenities-title {
+.amenities-section .amenities-title {
   margin: 0;
-
   font-family: Georgia, "Times New Roman", serif;
-
-  font-size: clamp(38px, 4vw, 62px);
-
-  font-weight: 500;
-
+  font-size: clamp(38px, 4vw, 62px) !important;
+  font-weight: 500 !important;
   line-height: 1.1;
-
   color: #242621;
 }
 
 .amenities-title span {
   font-style: italic;
-
   font-weight: 400;
 }
 
 .amenities-description {
   max-width: 650px;
-
   margin: 22px auto 0;
-
   font-size: 15px;
-
   line-height: 1.8;
-
   color: #66635d;
 }
 
-
-/* =========================================================
-   AMENITIES GALLERY
-========================================================= */
-
+/* GALLERY */
 .amenities-gallery {
   width: 100%;
   max-width: 1500px;
-
   height: 540px;
-
   margin: 0 auto;
-
   display: flex;
-
   gap: 8px;
-
   overflow: hidden;
 }
 
-
-/* =========================================================
-   AMENITY ITEM
-========================================================= */
-
+/* ITEM: only flex-grow animates (CSS); framer handles entrance opacity/y */
 .amenities-item {
   position: relative;
-
   flex: 1 1 0;
-
   min-width: 0;
-
   height: 100%;
-
   overflow: hidden;
-
   cursor: pointer;
-
-  transition:
-    flex 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+  contain: layout paint;
+  transition: flex-grow 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-
-/* =========================================================
-   SHRINK OTHER ITEMS
-========================================================= */
-
-.amenities-gallery:hover .amenities-item {
-  flex: 0.75;
+.amenities-item.is-active {
+  flex-grow: 4;
 }
 
-
-/* =========================================================
-   EXPAND HOVERED ITEM
-========================================================= */
-
-.amenities-gallery .amenities-item:hover {
-  flex: 2.8;
-}
-
-
-/* =========================================================
-   IMAGE
-========================================================= */
-
+/* IMAGE: fixed width, centered => no per-frame re-scaling */
 .amenities-image {
-  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
   height: 100%;
-
+  width: 50vw;
+  min-width: 100%;
+  max-width: 780px;
   display: block;
-
   object-fit: cover;
-
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s ease;
+  transform: translateX(-50%) scale(1);
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
 }
 
-.amenities-item:hover .amenities-image {
-  transform: scale(1.06);
+.amenities-item.is-active .amenities-image {
+  transform: translateX(-50%) scale(1.05);
 }
-
-
-/* =========================================================
-   OVERLAY
-========================================================= */
 
 .amenities-overlay {
   position: absolute;
-
   inset: 0;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.32) 45%,
-      rgba(0, 0, 0, 0.02) 100%
-    );
-
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.32) 45%,
+    rgba(0, 0, 0, 0.02) 100%
+  );
   opacity: 0.65;
-
-  transition: opacity 0.5s ease;
+  transition: opacity 0.6s ease;
 }
 
-.amenities-item:hover .amenities-overlay {
+.amenities-item.is-active .amenities-overlay {
   opacity: 0.9;
 }
 
-
-/* =========================================================
-   AMENITY CONTENT
-========================================================= */
+.amenities-label {
+  display: none;
+}
 
 .amenities-content {
   position: absolute;
-
   left: 30px;
   right: 30px;
   bottom: 30px;
-
-  color: #ffffff;
-
   z-index: 2;
-
-  transform: translateY(10px);
-
-  transition:
-    transform 0.5s ease,
-    opacity 0.5s ease;
+  color: #ffffff;
+  pointer-events: none;
 }
-
-
-/* =========================================================
-   NUMBER
-========================================================= */
 
 .amenities-number {
   display: block;
-
   margin-bottom: 12px;
-
   font-size: 12px;
-
   letter-spacing: 2px;
-
   opacity: 0.8;
 }
 
-
-/* =========================================================
-   TITLE
-========================================================= */
-
 .amenities-content h3 {
   margin: 0;
-
   font-family: Georgia, "Times New Roman", serif;
-
   font-size: 28px;
-
   font-weight: 400;
-
   line-height: 1.2;
-
   white-space: nowrap;
 }
 
-
-/* =========================================================
-   EXPLORE
-========================================================= */
-
 .amenities-view {
   display: inline-flex;
-
   align-items: center;
-
   gap: 12px;
-
   margin-top: 15px;
-
   font-size: 11px;
-
   letter-spacing: 2px;
-
   text-transform: uppercase;
-
-  opacity: 0;
-
-  transform: translateY(12px);
-
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
 }
-
-
-/* =========================================================
-   ARROW
-========================================================= */
 
 .amenities-arrow {
   display: inline-flex;
-
   width: 30px;
   height: 30px;
-
   align-items: center;
   justify-content: center;
-
   border: 1px solid rgba(255, 255, 255, 0.7);
-
   border-radius: 50%;
-
   font-size: 16px;
-
   transition:
     background 0.3s ease,
     color 0.3s ease;
 }
 
-
-/* =========================================================
-   HOVER CONTENT
-========================================================= */
-
-.amenities-item:hover .amenities-content {
-  transform: translateY(0);
-}
-
-.amenities-item:hover .amenities-view {
-  opacity: 1;
-
-  transform: translateY(0);
-}
-
-.amenities-item:hover .amenities-arrow {
+.amenities-item.is-active .amenities-arrow {
   background: #ffffff;
-
   color: #242621;
 }
 
-
 /* =========================================================
-   DESKTOP COLLAPSED TITLES
+   DESKTOP + TABLET (>= 768px): cross-fade label <-> content
 ========================================================= */
 
-@media (min-width: 992px) {
-
-  .amenities-item:not(:hover) .amenities-content {
+@media (min-width: 768px) {
+  .amenities-label {
+    display: block;
+    position: absolute;
     left: 50%;
-    right: auto;
     bottom: 35px;
-
-    transform: translateX(-50%);
-
-    width: max-content;
-  }
-
-  .amenities-item:not(:hover) .amenities-content h3 {
-    writing-mode: vertical-rl;
-
-    transform: rotate(180deg);
-
+    z-index: 2;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 20px;
-
     letter-spacing: 0.5px;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.15s;
   }
 
-  .amenities-item:not(:hover) .amenities-number,
-  .amenities-item:not(:hover) .amenities-view {
-    display: none;
+  .amenities-item.is-active .amenities-label {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .amenities-content {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .amenities-item.is-active .amenities-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.5s ease 0.3s,
+      transform 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.3s;
   }
 }
 
-
 /* =========================================================
-   TABLET
+   TABLET (<= 991px)
 ========================================================= */
 
 @media (max-width: 991px) {
-
   .about-section-1 {
     padding: 80px 5%;
   }
 
   .about-section-1-container {
     grid-template-columns: 1fr;
-
     gap: 55px;
   }
 
   .about-section-1-gallery {
     max-width: 700px;
-
     margin: 0 auto;
   }
 
   .about-section-1-content {
     padding-left: 0;
-
     max-width: 700px;
-
     margin: 0 auto;
   }
 
-  .about-section-1-content h2 {
-    font-size: 48px;
+  .about-section-1-content .about-story-heading {
+    font-size: clamp(36px, 6.4vw, 48px) !important;
   }
-
-
-  /* Amenities */
 
   .amenities-section {
     padding: 90px 25px;
@@ -687,192 +498,216 @@
   .amenities-content h3 {
     font-size: 22px;
   }
-
 }
 
-
 /* =========================================================
-   MOBILE
+   MOBILE (<= 767px)
 ========================================================= */
 
 @media (max-width: 767px) {
-
-  /* About */
-
   .about-section-1 {
-    padding: 65px 20px;
+    padding: 56px 20px 60px;
   }
 
   .about-section-1-container {
-    gap: 45px;
+    gap: 36px;
   }
 
   .about-section-1-main-image {
-    height: 380px;
-    border-radius: 50% 50% 0 0 / 180px 180px 0 0;
+    height: 340px;
+    border-radius: 50% 50% 0 0 / 170px 170px 0 0;
   }
 
   .about-section-1-thumbnails {
-    gap: 12px;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 12px;
   }
 
   .about-section-1-thumbnail {
-    height: 85px;
+    height: 68px;
     border-radius: 12px;
   }
 
-  .about-section-1-content h2 {
-    font-size: 36px;
+  .about-section-1-eyebrow {
+    margin-bottom: 12px;
+    font-size: 10.5px;
+    letter-spacing: 3px;
+  }
+
+  .about-section-1-eyebrow::before {
+    width: 28px;
+  }
+
+  /* heading: smaller, br hidden so it wraps naturally */
+  .about-section-1-content .about-story-heading {
+    font-size: clamp(30px, 9vw, 40px) !important;
+    line-height: 1.12;
     letter-spacing: -0.5px;
+    text-wrap: balance;
+  }
+
+  .about-br {
+    display: none;
   }
 
   .about-section-1-lead {
-    font-size: 16px;
-    margin: 16px 0 12px;
+    margin: 16px 0 10px;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   .about-section-1-description {
-    font-size: 14px;
-    line-height: 1.75;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.7;
   }
 
+  /* features: 3 equal columns, icon above text */
   .about-section-1-features {
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 10px;
+    margin-top: 24px;
     padding-top: 20px;
   }
 
   .about-section-1-feature {
-    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
   }
 
   .about-section-1-feature-icon {
-    width: 38px;
-    height: 38px;
-    font-size: 14px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
   }
 
   .about-section-1-feature span {
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 1.35;
   }
 
-
-  /* Amenities */
-
+  /* Amenities: static grid, everything visible */
   .amenities-section {
-    padding: 75px 18px;
+    padding: 56px 18px;
   }
 
   .amenities-heading {
-    margin-bottom: 35px;
+    margin-bottom: 28px;
   }
 
-  .amenities-title {
-    font-size: 40px;
+  .amenities-subtitle {
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    letter-spacing: 3px;
+  }
+
+  .amenities-section .amenities-title {
+    font-size: clamp(30px, 9vw, 40px) !important;
   }
 
   .amenities-description {
-    font-size: 14px;
-
-    line-height: 1.7;
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
   }
 
   .amenities-gallery {
     height: auto;
-
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 8px;
-
     overflow: visible;
   }
 
   .amenities-item,
-  .amenities-gallery:hover .amenities-item,
-  .amenities-gallery .amenities-item:hover {
+  .amenities-item.is-active {
     flex: none;
-
     width: 100%;
-
-    height: 280px;
+    height: 240px;
+    contain: none;
+    transition: none;
   }
 
   .amenities-item:last-child {
     grid-column: span 2;
   }
 
-  .amenities-content {
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-
-    transform: none !important;
+  .amenities-image,
+  .amenities-item.is-active .amenities-image {
+    left: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    transform: none;
+    will-change: auto;
   }
 
-  .amenities-content h3,
-  .amenities-item:not(:hover) .amenities-content h3 {
-    writing-mode: horizontal-tb;
+  .amenities-overlay,
+  .amenities-item.is-active .amenities-overlay {
+    opacity: 0.8;
+  }
 
+  .amenities-label {
+    display: none;
+  }
+
+  .amenities-content {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    opacity: 1;
     transform: none;
+  }
 
-    font-size: 22px;
+  .amenities-content h3 {
+    font-size: 19px;
+    white-space: normal;
   }
 
   .amenities-number {
-    margin-bottom: 7px;
+    margin-bottom: 6px;
   }
 
   .amenities-view {
-    opacity: 1;
-
-    transform: none;
-
-    margin-top: 10px;
+    margin-top: 8px;
+    font-size: 10px;
   }
 
+  .amenities-arrow {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
 }
 
-
 /* =========================================================
-   SMALL MOBILE
+   SMALL MOBILE (<= 480px)
 ========================================================= */
 
 @media (max-width: 480px) {
-
   .about-section-1 {
-    padding: 55px 15px;
+    padding: 48px 16px 52px;
   }
 
   .about-section-1-main-image {
-    height: 350px;
+    height: 310px;
+    border-radius: 50% 50% 0 0 / 155px 155px 0 0;
   }
 
-  .about-section-1-content h2 {
-    font-size: 34px;
+  .about-section-1-content .about-story-heading {
+    font-size: clamp(28px, 8.6vw, 34px) !important;
   }
-
-  .about-section-1-features {
-    gap: 8px;
-  }
-
-  .about-section-1-feature span {
-    font-size: 7px;
-  }
-
-
-  /* Amenities */
 
   .amenities-section {
-    padding: 60px 15px;
+    padding: 48px 16px;
   }
 
-  .amenities-title {
-    font-size: 34px;
+  .amenities-section .amenities-title {
+    font-size: clamp(28px, 8.6vw, 34px) !important;
   }
 
   .amenities-gallery {
@@ -880,13 +715,25 @@
   }
 
   .amenities-item,
-  .amenities-gallery:hover .amenities-item,
-  .amenities-gallery .amenities-item:hover {
-    height: 300px;
+  .amenities-item.is-active {
+    height: 230px;
   }
 
   .amenities-item:last-child {
     grid-column: span 1;
   }
+}
 
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-main-img,
+  .amenities-item,
+  .amenities-image,
+  .amenities-content,
+  .amenities-label {
+    transition: none !important;
+  }
 }

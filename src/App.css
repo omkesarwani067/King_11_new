@@ -1,26 +1,33 @@
-.container{
-  width: 80% !important;
 
+/* =========================================
+   GLOBAL CONTAINER
+========================================= */
+
+.container {
+  width: 80% !important;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 
-
+/* =========================================
+   GLOBAL SECTION HEADING
+========================================= */
 
 .section-heading {
-
-
   font-family: Georgia, "Times New Roman", serif;
   font-size: 68px !important;
-  font-weight: 500 !important; 
+  font-weight: 500 !important;
   line-height: 1;
   letter-spacing: -0.045em;
-
   text-wrap: balance;
 }
 
-/* =====================================================
-   SECTION SUBHEADING
-===================================================== */
+
+/* =========================================
+   GLOBAL SECTION SUBHEADING
+========================================= */
 
 .section-subheading {
   width: 100%;
@@ -31,13 +38,93 @@
   line-height: 1.7;
 }
 
-/* =====================================================
-   PAGE TEXT
-===================================================== */
+
+/* =========================================
+   GLOBAL PAGE TEXT
+========================================= */
 
 .page-text {
-
   font-size: 15px;
   font-weight: 400;
   line-height: 1.7;
+}
+
+
+/* =========================================
+   TABLET TYPOGRAPHY
+========================================= */
+
+@media (max-width: 991px) {
+
+  .container {
+    width: 88% !important;
+  }
+
+  .section-heading {
+    font-size: 52px !important;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .section-subheading {
+    font-size: 15px;
+  }
+
+  .page-text {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE TYPOGRAPHY
+========================================= */
+
+@media (max-width: 700px) {
+
+  .container {
+    width: 90% !important;
+  }
+
+  .section-heading {
+    font-size: 42px !important;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .section-subheading {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .page-text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+  .section-heading {
+    font-size: 36px !important;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .section-subheading {
+    font-size: 14px;
+  }
+
+  .page-text {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
 }

@@ -57,7 +57,7 @@ const HomeRooms = () => {
   const headerRef = useRef(null);
   const headingRef = useRef(null);
 
-  /* ---------- heading shift: distance to start centred ---------- */
+  /* ---------- heading shift: distance to start centred (desktop only) ---------- */
   useLayoutEffect(() => {
     const setShift = () => {
       const section = sectionRef.current;
@@ -106,7 +106,10 @@ const HomeRooms = () => {
   return (
     <section className="home-rooms" ref={sectionRef}>
       <div className="container home-rooms-container">
-        {/* ================= HEADER ================= */}
+        {/* ================= HEADER =================
+            Desktop: heading left, arrows right.
+            Tablet/mobile: header is flattened (display: contents) so the
+            arrows drop BELOW the slider. */}
         <div className="home-rooms-header" ref={headerRef}>
           <div className="home-rooms-heading-content" ref={headingRef}>
             <span className="home-rooms-eyebrow">— Luxury Suites & Villas —</span>
@@ -120,7 +123,7 @@ const HomeRooms = () => {
             </p>
           </div>
 
-          {/* ================= CONTROLS ================= */}
+          {/* ================= CONTROLS (square) ================= */}
           <div className="home-rooms-controls">
             <button
               type="button"
@@ -156,7 +159,7 @@ const HomeRooms = () => {
             watchOverflow={true}
             grabCursor={true}
             breakpoints={{
-              0: { slidesPerView: 1, slidesPerGroup: 1, spaceBetween: 16 },
+              0: { slidesPerView: 1, slidesPerGroup: 1, spaceBetween: 14 },
               576: { slidesPerView: 1.3, slidesPerGroup: 1, spaceBetween: 18 },
               768: { slidesPerView: 2, slidesPerGroup: 1, spaceBetween: 20 },
               992: { slidesPerView: 3, slidesPerGroup: 1, spaceBetween: 20 },
@@ -178,6 +181,8 @@ const HomeRooms = () => {
                         src={room.image}
                         alt={room.alt || room.title}
                         className="home-room-image"
+                        loading={index < 3 ? "eager" : "lazy"}
+                        decoding="async"
                       />
                     </div>
 
